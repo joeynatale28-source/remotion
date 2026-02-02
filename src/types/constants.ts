@@ -1,12 +1,24 @@
 import { z } from "zod";
-export const COMP_NAME = "MyComp";
+export const COMP_NAME = "QuizlixTrailer";
 
 export const CompositionProps = z.object({
-  title: z.string(),
+  brandName: z.string(),
+  tagline: z.string(),
+  featureLines: z.array(z.string()),
+  cta: z.string(),
+  url: z.string(),
 });
 
 export const defaultMyCompProps: z.infer<typeof CompositionProps> = {
-  title: "Next.js and Remotion",
+  brandName: "Quizlix",
+  tagline: "Lightning-fast trivia battles.",
+  featureLines: [
+    "Spin up quizzes in seconds",
+    "Challenge friends live",
+    "Rise on the global leaderboard",
+  ],
+  cta: "Play now on quizlix.app",
+  url: "quizlix.app",
 };
 
 export const DURATION_IN_FRAMES = 200;
